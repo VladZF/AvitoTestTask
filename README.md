@@ -8,8 +8,7 @@ Backend service for assigning pull request reviewers to team members.
 
 1. **Clone the repository**
    ```bash
-   https://github.com/sadness52r/Avito_backend_autumn_2025.git
-   cd Avito_backend_autumn_2025
+   https://github.com/VladZF/AvitoTestTask.git
 
 2. **Run services**
     ```bash
