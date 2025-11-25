@@ -1,0 +1,25 @@
+CREATE TABLE IF NOT EXISTS teams (
+    name VARCHAR(255) PRIMARY KEY
+);
+
+CREATE TABLE IF NOT EXISTS users (
+    id VARCHAR(255) PRIMARY KEY,
+    username VARCHAR(255) NOT NULL,
+    is_active BOOLEAN DEFAULT TRUE,
+    team_name VARCHAR(255) REFERENCES teams(name) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS pull_requests (
+    id VARCHAR(255) PRIMARY KEY,
+    name TEXT NOT NULL,
+    author_id VARCHAR(255) REFERENCES users(id),
+    status VARCHAR(50) NOT NULL DEFAULT 'OPEN', -- OPEN, MERGED
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    merged_at TIMESTAMP WITH TIME ZONE
+);
+
+CREATE TABLE IF NOT EXISTS pr_reviewers (
+    pr_id VARCHAR(255) REFERENCES pull_requests(id) ON DELETE CASCADE,
+    reviewer_id VARCHAR(255) REFERENCES users(id),
+    PRIMARY KEY (pr_id, reviewer_id)
+);
